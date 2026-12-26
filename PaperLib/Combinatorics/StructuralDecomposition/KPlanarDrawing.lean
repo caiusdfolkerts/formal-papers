@@ -402,7 +402,9 @@ section GreedyKPlanarReduction
 
 variable {V : Type*}
 
-private lemma crossingCount_deleteEdges_singleton_add_edgeCrossingCount [Finite V]
+/-- Deleting `e₀` decreases the number of crossings by at least the number of
+crossings on `e₀`. -/
+theorem IsSimpleDrawing.crossingCount_deleteEdges_add_edgeCrossingCount_le [Finite V]
     {G : SimpleGraph V} {ν : V → ℂ} {γ : ∀ ⦃u v : V⦄, G.Adj u v → _root_.Path (ν u) (ν v)}
     (hD : G.IsSimpleDrawing ν γ) (e₀ : Sym2 V) :
     (G.deleteEdges {e₀}).crossingCount ν (fun _ _ h ↦ γ (G.deleteEdges_le {e₀} h)) +
@@ -461,7 +463,7 @@ theorem exists_le_isKPlanar_of_isSimpleDrawing [Finite V] {G : SimpleGraph V} (k
         rw [edgeSet_deleteEdges]
         exact Set.ncard_sdiff_singleton_add_one he₀ (Set.toFinite _)
       have hlt : G''.edgeSet.ncard < m := by omega
-      have hcr_step := crossingCount_deleteEdges_singleton_add_edgeCrossingCount hD' e₀
+      have hcr_step := hD'.crossingCount_deleteEdges_add_edgeCrossingCount_le e₀
       obtain ⟨H, hHG'', hHk, hHcard, hHcr⟩ := ih G''.edgeSet.ncard hlt G'' hG'' rfl
       refine ⟨H, hHG''.trans hle'', hHk, hHcard.trans (by omega), ?_⟩
       dsimp only [G'', γ', hle'', hG''] at hcr_step hHcr hgt hdel hHcard ⊢
