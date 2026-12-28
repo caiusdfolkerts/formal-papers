@@ -14,12 +14,9 @@ The original PaperLib development also refers to
 [Sam Armon, *A proof of the $n!/2$ conjecture for hook shapes*](https://arxiv.org/abs/2203.15146v2)
 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 
-The regular representation argument adapts Stephen Griffeth,
+The regular representation argument adapts Stephen Griffeth's paper,
 [*The $n!$ theorem via quaternionic rotation of Cherednik algebras*](https://arxiv.org/abs/2611.27113v2),
 §§2–4 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
-Here one balances the orbit of a real grid. Compactness gives a balanced tuple at spacing
-zero. A Koszul complex and a triangular lift of Jucys–Murphy operators then recover the
-bigraded character.
 
 Several proofs build on the following Lean formalizations by Caius Folkerts
 (Copyright 2026 Caius Folkerts, Apache License, Version 2.0). The linked papers by
@@ -29,15 +26,11 @@ the same author are licensed under [CC BY 4.0](https://creativecommons.org/licen
   and its [Lean proofs](https://github.com/caiusdfolkerts/research/tree/4b455f80df437627864bbf3b44ccd44e03a92de8/higher_specht_bases/source)
   supply the alternant, contraction and triangular pairing arguments in
   [`Alternant`](../../Algebra/MvPolynomial/Alternant.lean), `Apolar` and `CharacterUniqueness`.
-  Each label now carries both coordinates of a cell. The coefficient test identifies
-  the alternating functional up to scale. The triangular pairing detects the least
-  content in a signed row expansion, even when several shapes have that content.
+  The triangular pairing criterion used there to establish linear independence is
+  generalised here to prove uniqueness of the bigraded character.
 * [Monomial bases for two-fermion coinvariants](https://doi.org/10.5281/zenodo.24168002)
   and its [Lean proofs](https://github.com/caiusdfolkerts/research/tree/4b455f80df437627864bbf3b44ccd44e03a92de8/two_fermion_coinvariants/source)
-  supply the creation and contraction calculus in `Exterior`. The commutator with an
-  occupation operator gives the action of a transposition. Grouping by equal contents
-  in [`Content`](../../Combinatorics/Young/Content.lean) parallels the grouping of weights
-  in the same paper. The separation step uses TauCeti's Vandermonde criterion.
+  supply the creation and contraction calculus in `Exterior`.
 * [The Hivert–Thiéry conjecture and differential normal forms](https://doi.org/10.5281/zenodo.24167807)
   and its [Lean proofs](https://github.com/caiusdfolkerts/research/tree/4b455f80df437627864bbf3b44ccd44e03a92de8/deformed_coinvariants/source)
   provide the homogeneous projection and graded quotient arguments in `GradedTrace`.
