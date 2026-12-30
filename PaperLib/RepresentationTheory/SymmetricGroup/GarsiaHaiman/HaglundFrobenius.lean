@@ -29,16 +29,16 @@ and the cycle-type formula are stable under adding a zero letter. Restricting to
 
 public section
 
+namespace PaperLib.GarsiaHaiman
+
+open Equiv MvPolynomial TauCeti
+
 /-- Evaluation of the power-sum product of a partition. -/
-theorem MvPolynomial.eval_psumPart {R α : Type*} [CommSemiring R] [Fintype α] {n : ℕ}
+theorem eval_psumPart {R α : Type*} [CommSemiring R] [Fintype α] {n : ℕ}
     (z : α → R) (μ : n.Partition) :
     eval z (psumPart α R μ) = (μ.parts.map fun k ↦ ∑ i, z i ^ k).prod := by
   simp only [psumPart, map_multiset_prod, Multiset.map_map, Function.comp_def, psum,
     map_sum, map_pow, eval_X]
-
-namespace PaperLib.GarsiaHaiman
-
-open Equiv MvPolynomial TauCeti
 
 variable (μ : YoungDiagram) (t q : ℂ)
 

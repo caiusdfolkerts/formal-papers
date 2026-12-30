@@ -260,7 +260,7 @@ theorem isSymmetric_aeval_transformedMacdonaldEval (μ : YoungDiagram) (d : ℕ)
   rw [← garsiaHaimanFrobeniusEval_eq_transformedMacdonaldEval μ d]
   exact isSymmetric_aeval_garsiaHaimanFrobeniusEval μ d tq
 
-open Equiv MvPolynomial Finset TauCeti in
+open Equiv MvPolynomial Finset TauCeti GarsiaHaiman in
 /-- Specializing `garsiaHaimanFrobeniusSeries_eq_transformedMacdonaldH` at `(t, q) = (1, 1)` in
 `μ.card` variables and inverting the Frobenius characteristic isomorphism shows that the summed
 bigraded character of `μ.GarsiaHaimanModule` equals the regular character of

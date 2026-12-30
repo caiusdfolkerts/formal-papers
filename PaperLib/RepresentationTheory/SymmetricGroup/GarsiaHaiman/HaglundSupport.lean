@@ -24,7 +24,9 @@ from the column index of its image.
 
 public section
 
-namespace YoungDiagram
+open YoungDiagram
+
+namespace PaperLib.YoungDiagram
 
 open Finset
 
@@ -108,4 +110,4 @@ theorem contentSum_lt_of_row_le_col (e : ↥μ.cells ≃ ↥ν.cells)
   simp only [Equiv.trans_apply, transposeCellsEquiv_symm_apply, Prod.fst_swap, Equiv.refl_apply]
   exact card_le_card (monotone_filter_right _ fun i _ hi ↦ (h i).trans_lt hi)
 
-end YoungDiagram
+end PaperLib.YoungDiagram

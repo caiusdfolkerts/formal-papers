@@ -41,7 +41,7 @@ open scoped Kronecker
 
 namespace PaperLib.GarsiaHaiman
 
-variable {ι : Type} [Fintype ι] [LinearOrder ι] {μ ν : YoungDiagram}
+variable {ι : Type*} [Fintype ι] [LinearOrder ι] {μ ν : YoungDiagram}
 
 local notation "M" => Matrix (Perm ι) (Perm ι) ℝ
 
@@ -172,7 +172,7 @@ theorem harmonic_eq_zero (e : ι ≃ ↥μ.cells) (f : ι ≃ ↥ν.cells)
       (∑ i, P i ⊗ₖ (creation i)ᵀ) + (∑ i, Q i ⊗ₖ creation i)ᵀ := by
     simp only [add_kronecker, sum_add_distrib, transpose_sum, ← kroneckerMap_transpose]
   apply hne
-  apply YoungDiagram.eq_of_forall_sum_cellContent_pow_eq (R := ℝ)
+  apply PaperLib.YoungDiagram.eq_of_forall_sum_cellContent_pow_eq (R := ℝ)
   intro k
   obtain ⟨c, hsum⟩ := h.powerSum_scalar hm k
   rw [sum_cells f, sum_cells e]

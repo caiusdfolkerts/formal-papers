@@ -37,7 +37,9 @@ namespace PaperLib.GarsiaHaiman
 
 namespace CherednikPair
 
-variable {ι : Type} [Fintype ι] [DecidableEq ι]
+universe u
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
   {X Y : ι → Matrix (Perm ι) (Perm ι) ℝ}
   (h : CherednikPair regularMatrix X Y)
 
@@ -78,7 +80,7 @@ private theorem zero_of_kill_invariants (hz : moment (Sum.elim X Y) = 0)
 include h in
 /-- Each power sum acts by a scalar in the regular model. -/
 theorem powerSum_scalar (hz : moment (Sum.elim X Y) = 0) (k : ℕ) :
-    ∃ c : ℝ, ∀ {α : Type} [LinearOrder α] {r : ι → α}, Function.Injective r →
+    ∃ c : ℝ, ∀ {α : Type u} [LinearOrder α] {r : ι → α}, Function.Injective r →
       ∑ i, dunklOpdam regularMatrix X Y i (univ.filter fun j ↦ r j < r i) ^ k =
         c • (1 : Matrix (Perm ι) (Perm ι) ℝ) := by
   let e := Fintype.equivFin ι

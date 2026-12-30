@@ -72,6 +72,8 @@ and bivariate harmonic derivative spaces over `ℚ` under standard Lean axioms:
 
 public section
 
+open PaperLib.MvPolynomial
+
 namespace MvPolynomial
 
 /-! ### 1. Bivariate diagonal permutation action -/

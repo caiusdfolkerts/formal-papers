@@ -33,9 +33,11 @@ Haiman and Loehr to column tests.
 
 public section
 
+open YoungDiagram PaperLib.YoungDiagram
+
 namespace PaperLib.GarsiaHaiman
 
-open Equiv Finset Function TauCeti YoungDiagram
+open Equiv Finset Function TauCeti
 
 noncomputable section
 

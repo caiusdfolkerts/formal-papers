@@ -37,7 +37,7 @@ namespace PaperLib.GarsiaHaiman
 
 section Homology
 
-variable {b : Type} [Fintype b] {D M N : Matrix b b ℝ} {v : b → ℝ} {c e : ℝ}
+variable {b : Type*} [Fintype b] {D M N : Matrix b b ℝ} {v : b → ℝ} {c e : ℝ}
 
 /-- The operator `M` acts by `c` on the homology class represented by `v`. -/
 private def ActsBy (D : Matrix b b ℝ) (v : b → ℝ) (M : Matrix b b ℝ) (c : ℝ) : Prop :=
@@ -66,7 +66,7 @@ private theorem ActsBy.pow [DecidableEq b] (h : ActsBy D v M c) (k : ℕ) :
       smul_add, smul_smul, mulVec_mulVec, hm.eq, mulVec_add, mulVec_smul, mulVec_mulVec,
       add_assoc]
 
-private theorem ActsBy.sum {ι : Type} [Fintype ι] {A : ι → Matrix b b ℝ} {a : ι → ℝ}
+private theorem ActsBy.sum {ι : Type*} [Fintype ι] {A : ι → Matrix b b ℝ} {a : ι → ℝ}
     (h : ∀ i, ActsBy D v (A i) (a i)) : ActsBy D v (∑ i, A i) (∑ i, a i) := by
   choose w hw using fun i ↦ (h i).2
   exact ⟨Commute.sum_left _ _ _ (fun i _ ↦ (h i).1), ∑ i, w i, by
@@ -93,7 +93,7 @@ end Homology
 
 section Triangular
 
-variable {b : Type} [Fintype b] [DecidableEq b] {r : b → ℕ} {M N : Matrix b b ℝ}
+variable {b : Type*} [Fintype b] [DecidableEq b] {r : b → ℕ} {M N : Matrix b b ℝ}
 
 private theorem strict_pow (hb : N.BlockTriangular r) (h : (M - N).StrictBlockTriangular r)
     (k : ℕ) : (M ^ k - N ^ k).StrictBlockTriangular r := by
@@ -110,7 +110,7 @@ end Triangular
 
 section Lift
 
-variable {ι b : Type} [LinearOrder ι] [Fintype b] [DecidableEq b] {n : ℕ}
+variable {ι b : Type*} [LinearOrder ι] [Fintype b] [DecidableEq b] {n : ℕ}
 
 private def wedgeWeight (r : ι ≃ Fin n) (s : Finset ι) : ℕ :=
   ∑ i ∈ s, (r i).val
@@ -264,7 +264,7 @@ end Lift
 
 /-- On a harmonic vector for the Koszul complex of the first family, the
 Jucys–Murphy eigenvalues recover all the central power sums. -/
-theorem CherednikPair.harmonic_powerSum {ι b : Type} [LinearOrder ι] [Fintype ι]
+theorem CherednikPair.harmonic_powerSum {ι b : Type*} [LinearOrder ι] [Fintype ι]
     [Fintype b] [DecidableEq b] {n : ℕ} {ρ : Perm ι →* Matrix b b ℝ}
     {X Y : ι → Matrix b b ℝ} (h : CherednikPair ρ X Y)
     {v : b × Finset ι → ℝ} (hv : v ≠ 0)

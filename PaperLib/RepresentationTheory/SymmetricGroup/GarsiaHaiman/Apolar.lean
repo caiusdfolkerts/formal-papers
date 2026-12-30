@@ -50,6 +50,8 @@ column witness suffices.
 
 public section
 
+open PaperLib.MvPolynomial
+
 open Equiv MvPolynomial Matrix TensorProduct
 
 namespace MvPolynomial

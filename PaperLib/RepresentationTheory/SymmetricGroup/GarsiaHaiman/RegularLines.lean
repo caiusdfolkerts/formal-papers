@@ -44,7 +44,7 @@ open Matrix Equiv
 
 noncomputable section
 
-variable {ι d : Type} [DecidableEq ι] [Fintype d] [DecidableEq d]
+variable {ι d : Type*} [DecidableEq ι] [Fintype d] [DecidableEq d]
 
 /-- Symmetrization over the cosets obtained by adding one index. -/
 theorem cosetSum_swap_fixed (ρ : Perm ι →* Matrix d d ℝ) (B : Finset ι) {j : ι}
@@ -80,7 +80,7 @@ theorem cosetSum_swap_fixed (ρ : Perm ι →* Matrix d d ℝ) (B : Finset ι) {
     map_mul, map_mul, ← mulVec_mulVec, ← mulVec_mulVec, hm a hA, swap_comm b j,
     hm b hB, hm a hA]
 
-private lemma common_kernel {κ : Type} [Finite κ] (Z : κ → Matrix d d ℝ)
+private lemma common_kernel {κ : Type*} [Finite κ] (Z : κ → Matrix d d ℝ)
     (hcomm : ∀ i j, Commute (Z i) (Z j)) (hnil : ∀ i, IsNilpotent (Z i))
     (W : Submodule ℝ (d → ℝ)) (hW : ∀ i, ∀ v ∈ W, Z i *ᵥ v ∈ W) (hne : ∃ v ∈ W, v ≠ 0) :
     ∃ v ∈ W, v ≠ 0 ∧ ∀ i, Z i *ᵥ v = 0 := by
@@ -198,9 +198,9 @@ private lemma common_fixed (ρ : Perm ι →* Matrix d d ℝ) (Z : ι ⊕ ι →
     (fun B _ hx ↦ cut_nonneg ρ Z hcut B (memU.mp hx).2)
   exact ⟨v, (memU.mp hv).1, hnv, hfix⟩
 
-private abbrev Reg (ι : Type) := Matrix (Perm ι) (Perm ι) ℝ
+private abbrev Reg (ι : Type*) := Matrix (Perm ι) (Perm ι) ℝ
 
-private lemma separates {A : Type} [Monoid A] (π : A →* Reg ι) (χ : Perm ι →* ℝˣ)
+private lemma separates {A : Type*} [Monoid A] (π : A →* Reg ι) (χ : Perm ι →* ℝˣ)
     (Z : ι ⊕ ι → Reg ι) (hcomm : ∀ i j, Commute (Z i) (Z j)) (hnil : ∀ i, IsNilpotent (Z i))
     (heqv : ∀ (σ : Perm ι) i, regularMatrix σ * Z i = Z (sumCongr σ σ i) * regularMatrix σ)
     (hcut : ∀ B : Finset ι, ⁅∑ i ∈ B, Z (.inl i), (∑ i ∈ B, Z (.inl i))ᵀ⁆ +
@@ -243,7 +243,7 @@ private lemma separates {A : Type} [Monoid A] (π : A →* Reg ι) (χ : Perm ι
   rw [smul_dotProduct, hz, smul_zero]
 
 omit [DecidableEq d] in
-private lemma span_eq_top_of_dot {A : Type} (f : A → d → ℝ)
+private lemma span_eq_top_of_dot {A : Type*} (f : A → d → ℝ)
     (h : ∀ v, (∀ a, f a ⬝ᵥ v = 0) → v = 0) : Submodule.span ℝ (Set.range f) = ⊤ := by
   classical
   rw [← Submodule.dualAnnihilator_eq_bot_iff, Submodule.eq_bot_iff]

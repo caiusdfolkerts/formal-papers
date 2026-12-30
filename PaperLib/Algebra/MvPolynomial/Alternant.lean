@@ -35,9 +35,9 @@ from Folkerts's formalization.
 
 public section
 
-open Equiv
+open Equiv MvPolynomial
 
-namespace MvPolynomial
+namespace PaperLib.MvPolynomial
 
 variable {ι R : Type*} [Fintype ι]
 
@@ -142,4 +142,4 @@ theorem eq_coeff_det_biexponent_smul {M : Type*} [AddCommGroup M] [Module R M]
     rw [he, Perm.sign_swap hne] at h
     simpa using h.symm
 
-end MvPolynomial
+end PaperLib.MvPolynomial

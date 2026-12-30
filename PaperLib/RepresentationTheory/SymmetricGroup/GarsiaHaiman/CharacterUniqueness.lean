@@ -44,9 +44,11 @@ vanishes. Normalization then gives equality.
 
 public section
 
+open YoungDiagram PaperLib.YoungDiagram
+
 namespace PaperLib.GarsiaHaiman
 
-open Equiv YoungDiagram Finset TauCeti
+open Equiv Finset TauCeti
 
 noncomputable section
 

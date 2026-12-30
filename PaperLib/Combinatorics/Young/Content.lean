@@ -29,9 +29,9 @@ diagonal the cells form an initial segment, so the diagrams agree.
 
 public section
 
-open Finset
+open Finset YoungDiagram
 
-namespace YoungDiagram
+namespace PaperLib.YoungDiagram
 
 variable {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
 
@@ -73,4 +73,4 @@ theorem eq_of_forall_sum_cellContent_pow_eq {μ ν : YoungDiagram}
   YoungDiagram.ext (Subset.antisymm (cells_subset_of_sum_cellContent_pow_eq h)
     (cells_subset_of_sum_cellContent_pow_eq fun k ↦ (h k).symm))
 
-end YoungDiagram
+end PaperLib.YoungDiagram

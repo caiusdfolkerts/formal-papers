@@ -35,7 +35,7 @@ open Matrix Equiv YoungDiagram Finset
 
 noncomputable section
 
-variable {ι d : Type} [DecidableEq ι] [Fintype d] [DecidableEq d]
+variable {ι d : Type*} [DecidableEq ι] [Fintype d] [DecidableEq d]
 
 private lemma coset_nonneg (ρ : Perm ι →* Matrix d d ℝ) (hρ : ∀ σ, (ρ σ)ᵀ = ρ σ⁻¹)
     (B : Finset ι) {j : ι} (hj : j ∉ B) {v : d → ℝ}
@@ -59,7 +59,7 @@ private lemma coset_nonneg (ρ : Perm ι →* Matrix d d ℝ) (hρ : ∀ σ, (ρ
     rw [← dotProduct_self_eq_zero, hw, h, mul_zero]
 
 omit [DecidableEq d] in
-private lemma dot_sum {κ : Type} (s : Finset κ) (v : d → ℝ) (w : κ → d → ℝ)
+private lemma dot_sum {κ : Type*} (s : Finset κ) (v : d → ℝ) (w : κ → d → ℝ)
     (h : ∀ k ∈ s, 0 ≤ v ⬝ᵥ w k ∧ (v ⬝ᵥ w k = 0 → w k = 0)) :
     0 ≤ v ⬝ᵥ (∑ k ∈ s, w k) ∧ (v ⬝ᵥ (∑ k ∈ s, w k) = 0 → ∀ k ∈ s, w k = 0) := by
   rw [dotProduct_sum]
